@@ -1,0 +1,10 @@
+# À AJOUTER dans application.properties (adapte le port MySQL : 3306 ou 3307 selon ton installation)
+spring.datasource.url=jdbc:mysql://localhost:3306/reservation_voyage?createDatabaseIfNotExist=true
+spring.datasource.username=root
+spring.datasource.password=
+spring.jpa.hibernate.ddl-auto=update
+
+# JWT : clé en Base64 (256 bits). Remplace-la par la tienne : openssl rand -base64 32
+# En production, passe-la par la variable d'environnement JWT_SECRET et ne la mets JAMAIS sur GitHub.
+app.jwt.secret=${JWT_SECRET:AHrubFt5La5u/9XZq6TAxz92lVf7gAl1ils4Nc404Zg=}
+app.jwt.expiration-ms=86400000
