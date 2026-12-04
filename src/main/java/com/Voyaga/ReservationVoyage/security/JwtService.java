@@ -12,6 +12,9 @@ import org.springframework.stereotype.Service;
 import javax.crypto.SecretKey;
 import java.util.Date;
 
+/**
+ * Génère et valide les tokens JWT (signature HMAC avec la clé app.jwt.secret).
+ */
 @Service
 public class JwtService {
 

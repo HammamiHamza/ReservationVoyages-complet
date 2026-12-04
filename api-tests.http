@@ -1,0 +1,103 @@
+### ===== Tests de l'API ReservationVoyage (client HTTP intégré à IntelliJ) =====
+### Lance l'application, puis clique sur le triangle vert à gauche de chaque requête.
+### Les tokens sont enregistrés automatiquement après login.
+
+### 1. Inscription d'un client
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{
+  "fullName": "Client Test",
+  "email": "client@test.com",
+  "password": "motdepasse123"
+}
+
+### 2. Connexion du client (enregistre le token)
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "client@test.com",
+  "password": "motdepasse123"
+}
+
+> {% client.global.set("clientToken", response.body.token); %}
+
+### 3. Connexion de l'admin (utilise app.admin.email / app.admin.password de application.properties)
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@reservationvoyage.com",
+  "password": "Admin12345!"
+}
+
+> {% client.global.set("adminToken", response.body.token); %}
+
+### 4. Liste des voyages (public)
+GET http://localhost:8080/api/voyages
+
+### 5. Recherche par destination (public)
+GET http://localhost:8080/api/voyages?destination=paris
+
+### 6. Détail d'un voyage (public)
+GET http://localhost:8080/api/voyages/1
+
+### 7. Créer un voyage (ADMIN)
+POST http://localhost:8080/api/voyages
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "destination": "Marrakech, Maroc",
+  "description": "Médina, souks et désert d'Agafay.",
+  "departureDate": "2027-03-15",
+  "returnDate": "2027-03-22",
+  "price": 890.00,
+  "availableSeats": 18
+}
+
+### 8. Créer un voyage avec un token CLIENT : doit renvoyer 403
+POST http://localhost:8080/api/voyages
+Authorization: Bearer {{clientToken}}
+Content-Type: application/json
+
+{
+  "destination": "Test",
+  "departureDate": "2027-03-15",
+  "returnDate": "2027-03-22",
+  "price": 100,
+  "availableSeats": 5
+}
+
+### 9. Réserver 2 places (CLIENT)
+POST http://localhost:8080/api/reservations
+Authorization: Bearer {{clientToken}}
+Content-Type: application/json
+
+{
+  "voyageId": 1,
+  "seats": 2
+}
+
+### 10. Mes réservations (CLIENT)
+GET http://localhost:8080/api/reservations/me
+Authorization: Bearer {{clientToken}}
+
+### 11. Annuler la réservation 1 (CLIENT)
+PATCH http://localhost:8080/api/reservations/1/cancel
+Authorization: Bearer {{clientToken}}
+
+### 12. Toutes les réservations (ADMIN)
+GET http://localhost:8080/api/admin/reservations
+Authorization: Bearer {{adminToken}}
+
+### 13. Données invalides : doit renvoyer 400 avec le détail des champs
+POST http://localhost:8080/api/reservations
+Authorization: Bearer {{clientToken}}
+Content-Type: application/json
+
+{
+  "voyageId": 1,
+  "seats": 0
+}

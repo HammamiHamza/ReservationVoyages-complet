@@ -1,0 +1,27 @@
+# ===== ReservationVoyage : configuration (developpement) =====
+spring.application.name=ReservationVoyage
+server.port=8080
+
+# --- Base de donnees MySQL ---
+# Si ton MySQL utilise le port 3307, remplace 3306 par 3307
+spring.datasource.url=jdbc:mysql://localhost:3306/reservation_voyage?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+spring.datasource.username=root
+spring.datasource.password=
+
+# --- JPA / Hibernate ---
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.open-in-view=false
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true
+
+# --- Logs ---
+logging.level.org.springframework.security=INFO
+
+# --- JWT (cle de developpement : ne pas publier sur GitHub) ---
+app.jwt.secret=REMPLACER_PAR_UNE_CLE_BASE64_256_BITS
+app.jwt.expiration-ms=86400000
+
+# --- Donnees de demonstration (developpement) ---
+app.seed.enabled=true
+app.admin.email=admin@exemple.com
+app.admin.password=REMPLACER_PAR_UN_MOT_DE_PASSE

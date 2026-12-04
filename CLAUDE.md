@@ -17,11 +17,12 @@ Application web de réservation de voyages. Projet personnel destiné à servir 
 - `controller` : endpoints REST sous `/api/...`
 
 ## Commandes
-- Lancer le backend : `mvnw spring-boot:run` (Windows : `mvnw.cmd spring-boot:run`)
-- Lancer les tests : `mvnw test`
+- Lancer le backend : depuis IntelliJ (classe `ReservationVoyageApplication`, bouton Run) ou `mvn spring-boot:run` si Maven est installé
+- Lancer les tests : `mvn test`
 - Frontend (dans le dossier Angular) : `npm install`, `ng serve`, `ng test`
 
 ## Règles à respecter
+- `src/main/resources/application.properties` est ignoré par Git (il contient la clé JWT) ; le modèle publiable est `application.properties.example`.
 - Ne jamais écrire de secret en clair dans le code ou dans un fichier versionné (clé JWT, mot de passe MySQL, clés API). Utiliser des variables d'environnement.
 - Ne pas modifier `SecurityConfig` ni la logique JWT sans m'expliquer le changement avant.
 - Le rôle ADMIN ne doit jamais pouvoir être obtenu depuis l'inscription publique.
@@ -31,9 +32,14 @@ Application web de réservation de voyages. Projet personnel destiné à servir 
 - Avant de supprimer ou renommer des fichiers, me demander confirmation.
 - `TestController` est temporaire : il sera supprimé quand l'authentification sera validée.
 
-## Prochaines étapes prévues
-1. Valider l'authentification (inscription, connexion, rôles CLIENT/ADMIN)
-2. Gestion des voyages (CRUD réservé à l'ADMIN, consultation et recherche pour tous)
-3. Réservations (création avec vérification de disponibilité, annulation, historique du client)
-4. Documentation de l'API (Swagger), tests, Docker, déploiement en ligne
-5. README avec captures d'écran et lien vers la démo
+## Avancement
+- [x] Authentification (inscription, connexion, rôles CLIENT/ADMIN, JWT)
+- [x] Voyages : consultation publique, CRUD réservé à l'ADMIN
+- [x] Réservations : création avec contrôle des places, annulation, historique, vue ADMIN
+- [x] Gestion des erreurs JSON (`GlobalExceptionHandler`), données de démo (`DataInitializer`)
+- [ ] Tests automatisés (services, sécurité)
+- [ ] Documentation de l'API (Swagger), Docker, déploiement en ligne
+- [ ] Interface Angular
+- [ ] README avec captures d'écran et lien vers la démo
+- `TestController` est temporaire : à supprimer.
+- `api-tests.http` : requêtes de test pour le client HTTP d'IntelliJ.
