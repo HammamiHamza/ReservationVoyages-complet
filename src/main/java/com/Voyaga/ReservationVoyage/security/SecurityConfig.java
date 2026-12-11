@@ -41,7 +41,7 @@ public class SecurityConfig {
             .exceptionHandling(e -> e.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
             .authorizeHttpRequests(auth -> auth
                 // L'ordre compte : la première règle qui correspond est appliquée
-                .requestMatchers("/api/auth/**").permitAll()
+                .requestMatchers("/api/auth/**", "/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/voyages/**").permitAll()   // consultation publique
                 .requestMatchers("/api/voyages/**").hasRole("ADMIN")               // POST, PUT, DELETE
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
